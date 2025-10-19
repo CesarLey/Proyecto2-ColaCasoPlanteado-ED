@@ -29,25 +29,38 @@ Sistema web de gestión de colas para supermercado desarrollado con Flask y Pyth
 - **Estructura de Datos**: Deque (collections)
 - **Fecha/Hora**: datetime
 
-## 📦 Instalación
+## 📦 Instalación y ejecución (rápida)
 
-1. **Clonar el repositorio**
-```bash
+1. Clona el repositorio y entra en la carpeta del proyecto:
+```powershell
 git clone https://github.com/Dark14411/Supermercado-python.git
 cd Supermercado-python
 ```
 
-2. **Instalar dependencias**
-```bash
+2. Crea y activa un entorno virtual (recomendado) e instala dependencias:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-3. **Ejecutar la aplicación**
-```bash
-python app.py
+3. Iniciar la aplicación (modo estable - recomendado para presentaciones):
+```powershell
+.\run.ps1
+# Esto usa el python dentro de .venv y arranca el servidor en segundo plano
 ```
 
-4. **Abrir en el navegador**
+4. Detener la aplicación:
+```powershell
+.\stop.ps1
+```
+
+5. (Opcional) Ejecutar en primer plano para ver logs:
+```powershell
+& .\.venv\Scripts\python.exe app.py
+```
+
+6. Abrir en el navegador:
 ```
 http://127.0.0.1:5000
 ```
@@ -97,6 +110,7 @@ Supermercado-python/
 - `GET /api/historial` - Obtener historial
 - `GET /api/estadisticas` - Obtener estadísticas
 - `POST /api/limpiar` - Limpiar cola
+- `POST /api/limpiar-historial` - Limpiar historial de atendidos (reinicia contador de tickets)
 
 ## 🎨 Capturas de Pantalla
 

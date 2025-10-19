@@ -371,7 +371,6 @@
             <div style="margin-bottom: 15px;">
                 <button class="btn btn-success" onclick="atenderCliente()">👤 Atender Próximo Cliente</button>
                 <button class="btn btn-danger" onclick="limpiarCola()">🗑️ Limpiar Cola</button>
-                <button class="btn btn-info" onclick="cargarCola()">🔄 Actualizar</button>
             </div>
 
             <div class="cola-list" id="colaList"></div>
@@ -398,7 +397,10 @@
             </div>
 
             <div class="card">
-                <h2>📜 Historial de Atendidos</h2>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2 style="margin:0;">📜 Historial de Atendidos</h2>
+                    <button class="btn btn-danger" onclick="limpiarHistorial()">🧹 Limpiar Historial</button>
+                </div>
                 <div class="historial-list" id="historialList"></div>
             </div>
         </div>
@@ -642,6 +644,27 @@
                 }
             } catch (error) {
                 showAlert('Error al eliminar cliente', 'error');
+            }
+        }
+
+        // Limpiar historial
+        async function limpiarHistorial() {
+            if (!confirm('¿Está seguro de limpiar todo el historial de atendidos? Esta acción no se puede deshacer. (El contador de tickets se reiniciará)')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/limpiar-historial', { method: 'POST' });
+                const data = await response.json();
+                if (data.success) {
+                    showAlert(data.mensaje, 'success');
+                    cargarHistorial();
+                    cargarEstadisticas();
+                } else {
+                    showAlert('No se pudo limpiar el historial', 'error');
+                }
+            } catch (error) {
+                showAlert('Error al limpiar historial', 'error');
             }
         }
 

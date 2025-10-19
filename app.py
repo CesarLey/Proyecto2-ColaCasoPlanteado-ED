@@ -96,6 +96,14 @@ class SistemaSupermercado:
 
     def limpiar_cola(self):
         self.cola.clear()
+    
+    def limpiar_historial(self):
+        # Limpiar el historial de atendidos y resetear contadores relevantes.
+        self.historial_atendidos.clear()
+        # Reiniciar contador de clientes atendidos
+        self.clientes_atendidos = 0
+        # Reiniciar el contador de tickets al limpiar el historial (se desea reinicio programado)
+        self.ticket_contador = 1
 
 # Instancia global del sistema
 supermercado = SistemaSupermercado()
@@ -191,6 +199,15 @@ def obtener_historial():
         'historial': supermercado.obtener_historial()
     })
 
+
+@app.route('/api/limpiar-historial', methods=['POST'])
+def limpiar_historial_api():
+    supermercado.limpiar_historial()
+    return jsonify({
+        'success': True,
+        'mensaje': 'Historial limpiado correctamente'
+    })
+
 @app.route('/api/estadisticas', methods=['GET'])
 def obtener_estadisticas():
     return jsonify(supermercado.estadisticas())
@@ -204,4 +221,12 @@ def limpiar_cola():
     })
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # Por defecto ejecutar en modo estable (debug=False) para evitar reinicios automáticos
+    # durante presentaciones. Se puede habilitar el modo debug estableciendo la
+    # variable de entorno FLASK_DEBUG a '1' o 'true'. También se pueden modificar
+    # HOST y PORT mediante variables de entorno.
+    import os
+    debug = os.getenv('FLASK_DEBUG', 'false').lower() in ('1', 'true', 'yes')
+    port = int(os.getenv('PORT', '5000'))
+    host = os.getenv('HOST', '127.0.0.1')
+    app.run(debug=debug, host=host, port=port)
